@@ -1,0 +1,41 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001
+      author: SNicP
+      changes:
+        - createTable:
+            tableName: persons
+            schemaName: netology
+            columns:
+              - column:
+                  name: id
+                  type: BIG SERIAL
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(30)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: surname
+                  type: VARCHAR(30)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: age
+                  type: SMALLINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: phone_number
+                  type: VARCHAR(30)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: city_of_living
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false

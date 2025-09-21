@@ -17,7 +17,7 @@ public class PersonRepository {
     private EntityManager entityManager;
 
     public List<PersonEntity> getPersonsByCity(String city) {
-        String hql = "from PersonEntity p where p.city_of_living = :city";
+        String hql = "from PersonEntity p where p.cityOfLiving = :city";
         TypedQuery<PersonEntity> query = entityManager.createQuery(hql, PersonEntity.class);
         query.setParameter("city", city);
         return query.getResultList();

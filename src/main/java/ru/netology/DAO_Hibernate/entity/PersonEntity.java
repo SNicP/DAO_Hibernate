@@ -2,14 +2,12 @@ package ru.netology.DAO_Hibernate.entity;
 
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
-@Data
 @Entity
 @Builder
+@Getter
+@Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "persons", schema = "netology")
@@ -28,10 +26,10 @@ public class PersonEntity {
     @Column(nullable = false)
     private int age;
 
-    @Column(nullable = false)
-    private String phone_number;
+    @Column(name = "phone_number", nullable = false)
+    private String phoneNumber;
 
-    @Column(nullable = false)
-    private String city_of_living;
+    @Column(name = "city_of_living", nullable = false)
+    private String cityOfLiving;
 
 }

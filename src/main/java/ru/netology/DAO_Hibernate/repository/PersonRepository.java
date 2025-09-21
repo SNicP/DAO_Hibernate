@@ -1,46 +1,18 @@
 package ru.netology.DAO_Hibernate.repository;
 
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
-import jakarta.persistence.TypedQuery;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 import ru.netology.DAO_Hibernate.entity.PersonEntity;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
-@Transactional(readOnly = true)
-public class PersonRepository {
+public interface PersonRepository extends JpaRepository<PersonEntity, Long> {
 
-    @PersistenceContext
-    private EntityManager entityManager;
+    List<PersonEntity> findByCityOfLiving(String city);
 
-    public List<PersonEntity> getPersonsByCity(String city) {
-        String hql = "from PersonEntity p where p.cityOfLiving = :city";
-        TypedQuery<PersonEntity> query = entityManager.createQuery(hql, PersonEntity.class);
-        query.setParameter("city", city);
-        return query.getResultList();
-    }
+    List<PersonEntity> findByAgeLessThanOrderByAgeAsc(int age);
 
-    @Transactional
-    public void save(PersonEntity person) {
-        entityManager.persist(person);
-    }
-
-    @Transactional
-    public PersonEntity findById(Long id) {
-        return entityManager.find(PersonEntity.class, id);
-    }
-
-    @Transactional
-    public void update(PersonEntity person) {
-        entityManager.merge(person);
-    }
-
-    @Transactional
-    public void delete(PersonEntity person) {
-        entityManager.remove(entityManager.contains(person) ? person : entityManager.merge(person));
-    }
-
+    Optional<PersonEntity> findByNameAndSurname(String name, String surname);
 }
